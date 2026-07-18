@@ -53,7 +53,6 @@ export default function Home() {
       if (error) throw error;
       // User will be set via auth state change listener
     } catch (error) {
-      console.error) {
       console.error("Error signing in as guest:", error);
     }
   };
@@ -180,7 +179,7 @@ export default function Home() {
               </div>
               <div className="hidden md:flex items-center space-x-4">
                 <div className="flex items-center">
-                  {user?.user_metaData?.full_name || user?.user_metadata?.name || user?.email?.split("@")[0] || (user?.email ? "Guest User" : "User")} (
+                  {user?.user_metadata?.full_name || user?.user_metadata?.name || (user?.email ? user.email.split('@')[0] : undefined) || (user?.email === null ? 'Guest User' : 'User')} (
                   <span className="text-sm font-medium">
                     {user?.email ? user.email.split("@")[1] : ""}
                   </span>
@@ -204,7 +203,7 @@ export default function Home() {
           {/* Welcome Section */}
           <div className="px-4 py-6 sm:px-0">
             <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">
-              Welcome back, {user?.userMetaData?.full_name || user?.user_metadata?.name || user?.email?.split("@")[0] || (user?.email ? "Guest User" : "Dream Explorer")}!
+              Welcome back, {user?.user_metadata?.full_name || user?.user_metadata?.name || (user?.email ? user.email.split('@')[0] : undefined) || (user?.email === null ? 'Guest User' : 'User')}!
             </h1>
             <p className="text-lg text-gray-600 dark:text-gray-300 mb-8">
               Record and explore your dreams to gain insights into your subconscious mind.
