@@ -47,6 +47,17 @@ export default function Home() {
     }
   };
 
+  const handleGuestSignIn = async () => {
+    try {
+      const { data, error } = await supabase.auth.signInAnonymously();
+      if (error) throw error;
+      // User will be set via auth state change listener
+    } catch (error) {
+      console.error) {
+      console.error("Error signing in as guest:", error);
+    }
+  };
+
   const handleSignOut = async () => {
     try {
       await supabase.auth.signOut();
@@ -104,6 +115,12 @@ export default function Home() {
             >
               Sign in with Google
             </button>
+            <button
+              onClick={handleGuestSignIn}
+              className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-gray-600 hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500"
+            >
+              Continue as Guest
+            </button>
           </div>
 
           <div>
@@ -155,25 +172,27 @@ export default function Home() {
                   </a>
                   <a
                     href="/insights"
-                    className="px-3 py-2 rounded-md text-sm font-medium text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:hover:bg-gray-700 dark:hover:text-white"
+                    className="px-3 py-2 rounded-md text-sm font-medium text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:bg-gray-700 dark:hover:text-white"
                   >
                     Insights
                   </a>
                 </div>
               </div>
-            </div>
-            <div className="hidden md:flex items-center space-x-4">
-              <div className="flex items-center">
-                {user?.user_metaData?.full_name || user?.user_metadata?.name || user?.email?.split("@")[0] || "User"} (
-                <span className="text-sm font-medium">{user?.email?.split("@")[1] || ""}</span>
-                )
+              <div className="hidden md:flex items-center space-x-4">
+                <div className="flex items-center">
+                  {user?.user_metaData?.full_name || user?.user_metadata?.name || user?.email?.split("@")[0] || (user?.email ? "Guest User" : "User")} (
+                  <span className="text-sm font-medium">
+                    {user?.email ? user.email.split("@")[1] : ""}
+                  </span>
+                  )
+                </div>
+                <button
+                  onClick={handleSignOut}
+                  className="px-3 py-2 bg-white text-sm font-medium text-gray-500 rounded-md border border-gray-200 hover:bg-gray-50 dark:bg-gray-700 dark:border-gray-600 dark:hover:bg-gray-600"
+                >
+                  Sign Out
+                </button>
               </div>
-              <button
-                onClick={handleSignOut}
-                className="px-3 py-2 bg-white text-sm font-medium text-gray-500 rounded-md border border-gray-200 hover:bg-gray-50 dark:bg-gray-700 dark:border-gray-600 dark:hover:bg-gray-600"
-              >
-                Sign Out
-              </button>
             </div>
           </div>
         </div>
@@ -185,7 +204,7 @@ export default function Home() {
           {/* Welcome Section */}
           <div className="px-4 py-6 sm:px-0">
             <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">
-              Welcome back, {user?.user_metaData?.full_name || user?.user_metadata?.name || user?.email?.split("@")[0] || "Dream Explorer"}!
+              Welcome back, {user?.userMetaData?.full_name || user?.user_metadata?.name || user?.email?.split("@")[0] || (user?.email ? "Guest User" : "Dream Explorer")}!
             </h1>
             <p className="text-lg text-gray-600 dark:text-gray-300 mb-8">
               Record and explore your dreams to gain insights into your subconscious mind.
